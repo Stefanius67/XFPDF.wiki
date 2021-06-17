@@ -27,6 +27,7 @@ Full name:     **\SKien\XFPDF\XPDFFont**
 
 ### __construct
 Creates a Font-object
+
 ```php
 public XPDFFont::__construct(string $strFontname, string $strStyle, int $iSize)
 ```

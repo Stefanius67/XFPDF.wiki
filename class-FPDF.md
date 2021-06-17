@@ -76,6 +76,7 @@ Based on version 1.82 of FPDF.php, extended by
 
 ### __construct
 This is the class constructor.
+
 ```php
 public FPDF::__construct(string $orientation = 'P', string $unit = 'mm', string|array $size = 'A4')
 ```
@@ -97,6 +98,7 @@ in all methods (except for font sizes).
 ### acceptPageBreak
 Whenever a page break condition is met, the method is called, and the break is
 issued or not depending on the returned value.
+
 ```php
 public FPDF::acceptPageBreak() : bool
 
@@ -118,6 +120,7 @@ For usage in derived classes see example at http://www.fpdf.org/en/doc/acceptpag
 ---
 ### addFont
 Imports a TrueType, OpenType or Type1 font and makes it available.
+
 ```php
 public FPDF::addFont(string $family, string $style = '', string $file = '') : void
 
@@ -141,6 +144,7 @@ is raised.
 ---
 ### addLink
 Creates a new internal link and returns its identifier.
+
 ```php
 public FPDF::addLink() : int
 
@@ -159,6 +163,7 @@ The destination is defined with SetLink().
 ---
 ### addPage
 Adds a new page to the document.
+
 ```php
 public FPDF::addPage(string $orientation = '', string|array $size = '', int $rotation) : void
 
@@ -186,6 +191,7 @@ Y-positions go downwards.
 ---
 ### aliasNbPages
 Defines an alias for the total number of pages. It will be substituted as the document is closed.
+
 ```php
 public FPDF::aliasNbPages(string $alias = '{nb}') : void
 
@@ -204,6 +210,7 @@ public FPDF::aliasNbPages(string $alias = '{nb}') : void
 ---
 ### bookmark
 Set bookmark at current position.
+
 ```php
 public FPDF::bookmark(string $txt, bool $isUTF8 = false, int $level, int $y) : void
 
@@ -225,6 +232,7 @@ public FPDF::bookmark(string $txt, bool $isUTF8 = false, int $level, int $y) : v
 ---
 ### cell
 Prints a cell (rectangular area) with optional borders, background color and character string.
+
 ```php
 public FPDF::cell(float $w, float $h, string $txt = '', int|string $border, float $ln, string $align = '', bool $fill = false, string|int $link = '') : void
 
@@ -254,6 +262,7 @@ before outputting.
 ---
 ### close
 Terminates the PDF document.
+
 ```php
 public FPDF::close() : void
 
@@ -269,6 +278,7 @@ from getting an invalid document.
 ---
 ### error
 This method is automatically called in case of a fatal error.
+
 ```php
 public FPDF::error(string $msg) : void
 
@@ -289,6 +299,7 @@ the method should never return, otherwise the resulting document would probably 
 ---
 ### footer
 This method is used to render the page footer.
+
 ```php
 public FPDF::footer() : void
 
@@ -304,6 +315,7 @@ subclass it and override the method if you want a specific processing.
 ---
 ### getPageHeight
 Get current page height.
+
 ```php
 public FPDF::getPageHeight() : float
 
@@ -320,6 +332,7 @@ public FPDF::getPageHeight() : float
 ---
 ### getPageWidth
 Get current page width.
+
 ```php
 public FPDF::getPageWidth() : float
 
@@ -336,6 +349,7 @@ public FPDF::getPageWidth() : float
 ---
 ### getStringWidth
 Returns the length of a string in user unit for current Font.
+
 ```php
 public FPDF::getStringWidth(string $s) : float
 
@@ -357,6 +371,7 @@ A font must be selected.
 ---
 ### getX
 Get current x position.
+
 ```php
 public FPDF::getX() : float
 
@@ -373,6 +388,7 @@ public FPDF::getX() : float
 ---
 ### getY
 Get current Y position.
+
 ```php
 public FPDF::getY() : float
 
@@ -389,6 +405,7 @@ public FPDF::getY() : float
 ---
 ### header
 This method is used to render the page header.
+
 ```php
 public FPDF::header() : void
 
@@ -404,6 +421,7 @@ override the method if you want a specific processing.
 ---
 ### image
 Puts an image.
+
 ```php
 public FPDF::image(string $file, float $x = null, float $y = null, float $w, float $h, string $type = '', string|int $link = '') : void
 
@@ -445,6 +463,7 @@ It is possible to put a link on the image. <br/><br/>
 ---
 ### line
 Draws a line between two points.
+
 ```php
 public FPDF::line(float $x1, float $y1, float $x2, float $y2) : void
 
@@ -467,6 +486,7 @@ Set margins are NOT taken into account.
 ---
 ### link
 Puts a link on a rectangular area of the page.
+
 ```php
 public FPDF::link(float $x, float $y, float $w, float $h, string|int $link) : void
 
@@ -491,6 +511,7 @@ Target can be an external URL or an internal link ID created and specified by Ad
 ---
 ### ln
 Performs a line break.
+
 ```php
 public FPDF::ln(float $h = null) : void
 
@@ -510,6 +531,7 @@ the amount passed in parameter.
 ---
 ### multiCell
 This method allows printing text with line breaks.
+
 ```php
 public FPDF::multiCell(float $w, float $h, string $txt, int|string $border, string $align = 'J', bool $fill = false) : void
 
@@ -536,6 +558,7 @@ Text can be aligned, centered or justified. The cell block can be framed and the
 ---
 ### output
 Send the document to a given destination: browser, file or string.
+
 ```php
 public FPDF::output(string $dest = '', string $name = '', bool $isUTF8 = false) : string
 
@@ -560,6 +583,7 @@ The method first calls Close() if necessary to terminate the document.
 ---
 ### pageNo
 Returns the current page number.
+
 ```php
 public FPDF::pageNo() : int
 
@@ -576,6 +600,7 @@ public FPDF::pageNo() : int
 ---
 ### rect
 Outputs a rectangle.
+
 ```php
 public FPDF::rect(float $x, float $y, float $w, float $h, string $style = '') : void
 
@@ -600,6 +625,7 @@ Set margins are NOT taken into account.
 ---
 ### setAuthor
 Defines the author of the document.
+
 ```php
 public FPDF::setAuthor(string $author, bool $isUTF8 = false) : void
 
@@ -619,6 +645,7 @@ public FPDF::setAuthor(string $author, bool $isUTF8 = false) : void
 ---
 ### setAutoPageBreak
 Enables or disables the automatic page breaking mode.
+
 ```php
 public FPDF::setAutoPageBreak(bool $auto, float $margin) : void
 
@@ -640,6 +667,7 @@ By default, the mode is on and the margin is 2 cm.
 ---
 ### setCompression
 Activates or deactivates page compression.
+
 ```php
 public FPDF::setCompression(bool $compress) : void
 
@@ -662,6 +690,7 @@ Compression is on by default. <br/>
 ---
 ### setCreator
 Defines the creator of the document. This is typically the name of the application that generates the PDF.
+
 ```php
 public FPDF::setCreator(string $creator, bool $isUTF8 = false) : void
 
@@ -681,6 +710,7 @@ public FPDF::setCreator(string $creator, bool $isUTF8 = false) : void
 ---
 ### setDisplayMode
 Defines the way the document is to be displayed by the viewer.
+
 ```php
 public FPDF::setDisplayMode(string|float $zoom, string $layout = 'default') : void
 
@@ -711,6 +741,7 @@ The page layout can be specified too: <ul>
 ---
 ### setDrawColor
 Defines the color used for all drawing operations (lines, rectangles and cell borders).
+
 ```php
 public FPDF::setDrawColor(int $r, int $g = null, int $b = null) : void
 
@@ -732,6 +763,7 @@ the first page is created and the value is retained from page to page.
 ---
 ### setFillColor
 Defines the color used for all filling operations (filled rectangles and cell backgrounds).
+
 ```php
 public FPDF::setFillColor(int $r, int $g = null, int $b = null) : void
 
@@ -753,6 +785,7 @@ first page is created and the value is retained from page to page.
 ---
 ### setFont
 Sets the font used to print character strings.
+
 ```php
 public FPDF::setFont(string $family, string $style = '', float $size) : void
 
@@ -785,6 +818,7 @@ They are searched successively in: <ul>
 ---
 ### setFontSize
 Defines the size of the current font.
+
 ```php
 public FPDF::setFontSize(float $size) : void
 
@@ -803,6 +837,7 @@ public FPDF::setFontSize(float $size) : void
 ---
 ### setKeywords
 Associates keywords with the document, generally in the form 'keyword1 keyword2 ...'.
+
 ```php
 public FPDF::setKeywords(string $keywords, bool $isUTF8 = false) : void
 
@@ -822,6 +857,7 @@ public FPDF::setKeywords(string $keywords, bool $isUTF8 = false) : void
 ---
 ### setLeftMargin
 Defines the left margin.
+
 ```php
 public FPDF::setLeftMargin(float $margin) : void
 
@@ -841,6 +877,7 @@ If the current X-position gets out of page, it is brought back to the margin.
 ---
 ### setLineWidth
 Defines the line width.
+
 ```php
 public FPDF::setLineWidth(float $width) : void
 
@@ -860,6 +897,7 @@ page is created and the value is retained from page to page.
 ---
 ### setLink
 Defines the page and position a link points to.
+
 ```php
 public FPDF::setLink(int $link, float $y, int $page = -1) : void
 
@@ -880,6 +918,7 @@ public FPDF::setLink(int $link, float $y, int $page = -1) : void
 ---
 ### setMargins
 Defines the left, top and right margins.
+
 ```php
 public FPDF::setMargins(float $left, float $top, float $right = null) : void
 
@@ -900,6 +939,7 @@ By default, they equal 1 cm. Call this method to change them.
 ---
 ### setRightMargin
 Defines the right margin.
+
 ```php
 public FPDF::setRightMargin(float $margin) : void
 
@@ -918,6 +958,7 @@ The method can be called before creating the first page.
 ---
 ### setSubject
 Defines the subject of the document.
+
 ```php
 public FPDF::setSubject(string $subject, bool $isUTF8 = false) : void
 
@@ -937,6 +978,7 @@ public FPDF::setSubject(string $subject, bool $isUTF8 = false) : void
 ---
 ### setTextColor
 Defines the color used for text.
+
 ```php
 public FPDF::setTextColor(int $r, int $g = null, int $b = null) : void
 
@@ -958,6 +1000,7 @@ first page is created and the value is retained from page to page.
 ---
 ### setTitle
 Defines the title of the document.
+
 ```php
 public FPDF::setTitle(string $title, bool $isUTF8 = false) : void
 
@@ -977,6 +1020,7 @@ public FPDF::setTitle(string $title, bool $isUTF8 = false) : void
 ---
 ### setTopMargin
 Defines the top margin.
+
 ```php
 public FPDF::setTopMargin(float $margin) : void
 
@@ -995,6 +1039,7 @@ The method can be called before creating the first page.
 ---
 ### setX
 Set new X position.
+
 ```php
 public FPDF::setX(float $x) : void
 
@@ -1013,6 +1058,7 @@ If the passed value is negative, it is relative to the right of the page.
 ---
 ### setXY
 Set new X and Y position.
+
 ```php
 public FPDF::setXY(float $x, float $y) : void
 
@@ -1032,6 +1078,7 @@ If the passed values are negative, they are relative respectively to the right a
 ---
 ### setY
 Set new Y position and optionally moves the current X-position back to the left margin.
+
 ```php
 public FPDF::setY(float $y, bool $resetX = true) : void
 
@@ -1051,6 +1098,7 @@ If the passed value is negative, it is relative to the bottom of the page.
 ---
 ### text
 Prints a character string.
+
 ```php
 public FPDF::text(float $x, float $y, string $txt) : void
 
@@ -1074,6 +1122,7 @@ to print text.
 ---
 ### write
 This method prints text from the current position.
+
 ```php
 public FPDF::write(float $h, string $txt, string|int $link = '') : void
 
