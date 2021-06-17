@@ -37,7 +37,7 @@ public XPDFFont::__construct(string $strFontname, string $strStyle, int $iSize)
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `strFontname` | **string** |  |
-| `strStyle` | **string** | &#039;B&#039;, &#039;I&#039; or &#039;BI&#039; |
+| `strStyle` | **string** | 'B', 'I' or 'BI' |
 | `iSize` | **int** |  |
 
 

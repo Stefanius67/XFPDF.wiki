@@ -3,10 +3,17 @@ Full name:     **\OPlathey\FPDF\FPDF**
 
 ---
 
-****
+**Modified version of O.Platheys FPDF.php**
+
+Based on version 1.82 of FPDF.php, extended by
+- namespace to include through autoloader
+- PHP 7.4 typehints
+- phpDoc comments
 
 
+**See Also:**
 
+* http://www.fpdf.org/en/doc/index.php - 
 
 
 
@@ -79,9 +86,9 @@ in all methods (except for font sizes).
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `orientation` | **string** | Default page orientation. &lt;br/&gt;<br />Possible values are (case insensitive): &lt;ul&gt;<br />&lt;li&gt;   &#039;P&#039; or &#039;Portrait&#039; &lt;/li&gt;<br />&lt;li&gt;   &#039;L&#039; or &#039;Landscape&#039; &lt;/li&gt;&lt;/ul&gt;<br />Default value is &#039;P&#039;. &lt;br/&gt; |
-| `unit` | **string** | User unit.  &lt;br/&gt;<br />Possible values are: &lt;ul&gt;<br />&lt;li&gt;   &#039;pt&#039;: point,  &lt;/li&gt;<br />&lt;li&gt;   &#039;mm&#039;: millimeter,  &lt;/li&gt;<br />&lt;li&gt;   &#039;cm&#039;: centimeter,  &lt;/li&gt;<br />&lt;li&gt;   &#039;in&#039;: inch &lt;/li&gt;&lt;/ul&gt;<br />A point equals 1/72 of inch, that is to say about 0.35 mm (an inch being 2.54 cm). &lt;br/&gt;<br />This is a very common unit in typography; font sizes are expressed in that unit. &lt;br/&gt;<br />Default value is &#039;mm&#039;. &lt;br/&gt; |
-| `size` | **string &#124; array** | The size used for pages. &lt;br/&gt;<br />It can be either one of the following values (case insensitive): &lt;ul&gt;<br />&lt;li&gt; &#039;A3&#039; &lt;/li&gt;<br />&lt;li&gt; &#039;A4&#039; &lt;/li&gt;<br />&lt;li&gt; &#039;A5&#039; &lt;/li&gt;<br />&lt;li&gt; &#039;Letter&#039; &lt;/li&gt;<br />&lt;li&gt; &#039;Legal&#039; &lt;/li&gt;&lt;/ul&gt;<br />or an array containing the width and the height (expressed in the unit given by unit). &lt;br/&gt;<br />Default value is &#039;A4&#039;. |
+| `orientation` | **string** | Default page orientation. <br/> Possible values are (case insensitive): <ul> <li>   'P' or 'Portrait' </li> <li>   'L' or 'Landscape' </li></ul> Default value is 'P'. <br/> |
+| `unit` | **string** | User unit.  <br/> Possible values are: <ul> <li>   'pt': point,  </li> <li>   'mm': millimeter,  </li> <li>   'cm': centimeter,  </li> <li>   'in': inch </li></ul> A point equals 1/72 of inch, that is to say about 0.35 mm (an inch being 2.54 cm). <br/> This is a very common unit in typography; font sizes are expressed in that unit. <br/> Default value is 'mm'. <br/> |
+| `size` | **string &#124; array** | The size used for pages. <br/> It can be either one of the following values (case insensitive): <ul> <li> 'A3' </li> <li> 'A4' </li> <li> 'A5' </li> <li> 'Letter' </li> <li> 'Legal' </li></ul> or an array containing the width and the height (expressed in the unit given by unit). <br/> Default value is 'A4'. |
 
 
 [[go to top]](#fpdf)
@@ -125,8 +132,8 @@ is raised.
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `family` | **string** | Font family. The name can be chosen arbitrarily. If it is a standard family name, it will override the corresponding font. |
-| `style` | **string** | Font style. &lt;br/&gt;<br />Possible values are (case insensitive): &lt;ul&gt;<br />&lt;li&gt; empty string: regular &lt;/li&gt;<br />&lt;li&gt; &#039;B&#039;: bold &lt;/li&gt;<br />&lt;li&gt; &#039;I&#039;: italic &lt;/li&gt;<br />&lt;li&gt; &#039;BI&#039; or &#039;IB&#039;: bold italic &lt;/li&gt;&lt;/ul&gt;<br />The default value is regular. &lt;br/&gt; |
-| `file` | **string** | The font definition file. &lt;br/&gt;<br />By default, the name is built from the family and style, in lower case with no space. |
+| `style` | **string** | Font style. <br/> Possible values are (case insensitive): <ul> <li> empty string: regular </li> <li> 'B': bold </li> <li> 'I': italic </li> <li> 'BI' or 'IB': bold italic </li></ul> The default value is regular. <br/> |
+| `file` | **string** | The font definition file. <br/> By default, the name is built from the family and style, in lower case with no space. |
 
 
 [[go to top]](#fpdf)
@@ -169,9 +176,9 @@ Y-positions go downwards.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `orientation` | **string** | Default page orientation. &lt;br/&gt;<br />Possible values are (case insensitive): &lt;ul&gt;<br />&lt;li&gt; &#039;P&#039; or &#039;Portrait&#039; &lt;/li&gt;<br />&lt;li&gt; &#039;L&#039; or &#039;Landscape&#039; &lt;/li&gt;&lt;/ul&gt;<br />Default value is &#039;P&#039;. &lt;br/&gt; |
-| `size` | **string &#124; array** | The size used for pages. &lt;br/&gt;<br />It can be either one of the following values (case insensitive): &lt;ul&gt;<br />&lt;li&gt; &#039;A3&#039; &lt;/li&gt;<br />&lt;li&gt; &#039;A4&#039; &lt;/li&gt;<br />&lt;li&gt; &#039;A5&#039; &lt;/li&gt;<br />&lt;li&gt; &#039;Letter&#039; &lt;/li&gt;<br />&lt;li&gt; &#039;Legal&#039; &lt;/li&gt;&lt;/ul&gt;<br />or an array containing the width and the height (expressed in the unit given by unit). &lt;br/&gt;<br />Default value is &#039;A4&#039;.  &lt;br/&gt; |
-| `rotation` | **int** | Angle by which to rotate the page. &lt;br/&gt;<br />It must be a multiple of 90; positive values mean clockwise rotation. &lt;/br&gt;<br />The default value is 0. |
+| `orientation` | **string** | Default page orientation. <br/> Possible values are (case insensitive): <ul> <li> 'P' or 'Portrait' </li> <li> 'L' or 'Landscape' </li></ul> Default value is 'P'. <br/> |
+| `size` | **string &#124; array** | The size used for pages. <br/> It can be either one of the following values (case insensitive): <ul> <li> 'A3' </li> <li> 'A4' </li> <li> 'A5' </li> <li> 'Letter' </li> <li> 'Legal' </li></ul> or an array containing the width and the height (expressed in the unit given by unit). <br/> Default value is 'A4'.  <br/> |
+| `rotation` | **int** | Angle by which to rotate the page. <br/> It must be a multiple of 90; positive values mean clockwise rotation. </br> The default value is 0. |
 
 
 [[go to top]](#fpdf)
@@ -235,10 +242,10 @@ before outputting.
 | `w` | **float** | Cell width. If 0, the cell extends up to the right margin. |
 | `h` | **float** | Cell height. Default value: 0. |
 | `txt` | **string** | String to print. Default value: empty string. |
-| `border` | **int &#124; string** | Indicates if borders must be drawn around the cell. &lt;br/&gt;<br />The value can be either a number: &lt;ul&gt;<br />&lt;li&gt;0: no border &lt;/li&gt;<br />&lt;li&gt;1: frame &lt;/li&gt;&lt;/ul&gt;<br />or a string containing some or all of the following characters (in any order): &lt;ul&gt;<br />&lt;li&gt; &#039;L&#039;: left &lt;/li&gt;<br />&lt;li&gt; &#039;T&#039;: top &lt;/li&gt;<br />&lt;li&gt; &#039;R&#039;: right &lt;/li&gt;<br />&lt;li&gt; &#039;B&#039;: bottom &lt;/li&gt;&lt;/ul&gt;<br />Default value: 0. &lt;br/&gt; |
-| `ln` | **float** | Indicates where the current position should go after the call. &lt;br/&gt;<br />Possible values are: &lt;ul&gt;<br />&lt;li&gt; 0: to the right &lt;/li&gt;<br />&lt;li&gt; 1: to the beginning of the next line &lt;/li&gt;<br />&lt;li&gt; 2: below &lt;/li&gt;&lt;/ul&gt;<br />Putting 1 is equivalent to putting 0 and calling Ln() just after. &lt;br/&gt;<br />Default value: 0. &lt;br/&gt; |
-| `align` | **string** | Allows to center or align the text. &lt;br/&gt;<br />Possible values are: &lt;ul&gt;<br />&lt;li&gt; &#039;L&#039; or empty string: left align (default value) &lt;/li&gt;<br />&lt;li&gt; &#039;C&#039;: center &lt;/li&gt;<br />&lt;li&gt; &#039;R&#039;: right align &lt;/li&gt;&lt;/ul&gt; |
-| `fill` | **bool** | Indicates if the cell background must be painted (true) or transparent (false). &lt;br/&gt;<br />If set to true, current FillColor is used for the background. &lt;br/&gt;<br />Default value: false. &lt;br/&gt; |
+| `border` | **int &#124; string** | Indicates if borders must be drawn around the cell. <br/> The value can be either a number: <ul> <li>0: no border </li> <li>1: frame </li></ul> or a string containing some or all of the following characters (in any order): <ul> <li> 'L': left </li> <li> 'T': top </li> <li> 'R': right </li> <li> 'B': bottom </li></ul> Default value: 0. <br/> |
+| `ln` | **float** | Indicates where the current position should go after the call. <br/> Possible values are: <ul> <li> 0: to the right </li> <li> 1: to the beginning of the next line </li> <li> 2: below </li></ul> Putting 1 is equivalent to putting 0 and calling Ln() just after. <br/> Default value: 0. <br/> |
+| `align` | **string** | Allows to center or align the text. <br/> Possible values are: <ul> <li> 'L' or empty string: left align (default value) </li> <li> 'C': center </li> <li> 'R': right align </li></ul> |
+| `fill` | **bool** | Indicates if the cell background must be painted (true) or transparent (false). <br/> If set to true, current FillColor is used for the background. <br/> Default value: false. <br/> |
 | `link` | **string &#124; int** | URL or identifier for internal link created by AddLink(). |
 
 
@@ -425,11 +432,11 @@ It is possible to put a link on the image. <br/><br/>
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `file` | **string** | Path or URL of the image. |
-| `x` | **float** | X-position of the upper-left corner. &lt;br/&gt; &lt;br/&gt;<br />If not specified or equal to null, the current X-position is used. &lt;br/&gt; |
-| `y` | **float** | Y-position of the upper-left corner. &lt;br/&gt;<br />If not specified or equal to null, the current Y-position is used; &lt;br/&gt;<br />moreover, a page break is triggered first if necessary (in case automatic page breaking is enabled) and, &lt;br/&gt;<br />after the call, the current Y-position is moved to the bottom of the image. &lt;br/&gt; |
-| `w` | **float** | Width of the image in the page. &lt;br/&gt;<br />There are three cases: &lt;ul&gt;<br />&lt;li&gt; If the value is positive, it represents the width in user unit &lt;/li&gt;<br />&lt;li&gt; If the value is negative, the absolute value represents the horizontal resolution in dpi &lt;/li&gt;<br />&lt;li&gt; If the value is not specified or equal to zero, it is automatically calculated &lt;/li&gt;&lt;ul&gt; |
-| `h` | **float** | Height of the image in the page. &lt;br/&gt;<br />There are three cases: &lt;ul&gt;<br />&lt;li&gt; If the value is positive, it represents the height in user unit &lt;/li&gt;<br />&lt;li&gt; If the value is negative, the absolute value represents the vertical resolution in dpi &lt;/li&gt;<br />&lt;li&gt; If the value is not specified or equal to zero, it is automatically calculated &lt;/li&gt;&lt;ul&gt; |
-| `type` | **string** | Image format. &lt;br/&gt;<br />Possible values are (case insensitive): &lt;ul&gt;<br />&lt;li&gt; JPG &lt;/li&gt;<br />&lt;li&gt; JPEG &lt;/li&gt;<br />&lt;li&gt; PNG &lt;/li&gt;<br />&lt;li&gt; GIF &lt;/li&gt;&lt;/ul&gt;<br />If not specified, the type is inferred from the file extension. &lt;br/&gt; |
+| `x` | **float** | X-position of the upper-left corner. <br/> <br/> If not specified or equal to null, the current X-position is used. <br/> |
+| `y` | **float** | Y-position of the upper-left corner. <br/> If not specified or equal to null, the current Y-position is used; <br/> moreover, a page break is triggered first if necessary (in case automatic page breaking is enabled) and, <br/> after the call, the current Y-position is moved to the bottom of the image. <br/> |
+| `w` | **float** | Width of the image in the page. <br/> There are three cases: <ul> <li> If the value is positive, it represents the width in user unit </li> <li> If the value is negative, the absolute value represents the horizontal resolution in dpi </li> <li> If the value is not specified or equal to zero, it is automatically calculated </li><ul> |
+| `h` | **float** | Height of the image in the page. <br/> There are three cases: <ul> <li> If the value is positive, it represents the height in user unit </li> <li> If the value is negative, the absolute value represents the vertical resolution in dpi </li> <li> If the value is not specified or equal to zero, it is automatically calculated </li><ul> |
+| `type` | **string** | Image format. <br/> Possible values are (case insensitive): <ul> <li> JPG </li> <li> JPEG </li> <li> PNG </li> <li> GIF </li></ul> If not specified, the type is inferred from the file extension. <br/> |
 | `link` | **string &#124; int** | URL or identifier for internal link created by AddLink(). |
 
 
@@ -495,7 +502,7 @@ the amount passed in parameter.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `h` | **float** | The height of the break. &lt;br/&gt;<br />By default, the value equals the height of the last printed cell. |
+| `h` | **float** | The height of the break. <br/> By default, the value equals the height of the last printed cell. |
 
 
 [[go to top]](#fpdf)
@@ -519,9 +526,9 @@ Text can be aligned, centered or justified. The cell block can be framed and the
 | `w` | **float** | Cell width. If 0, the cell extends up to the right margin. |
 | `h` | **float** | Cell height. Default value: 0. |
 | `txt` | **string** | String to print. Default value: empty string. |
-| `border` | **int &#124; string** | Indicates if borders must be drawn around the cell. &lt;br/&gt;<br />The value can be either a number: &lt;ul&gt;<br />&lt;li&gt;0: no border &lt;/li&gt;<br />&lt;li&gt;1: frame &lt;/li&gt;&lt;/ul&gt;<br />or a string containing some or all of the following characters (in any order): &lt;ul&gt;<br />&lt;li&gt; &#039;L&#039;: left &lt;/li&gt;<br />&lt;li&gt; &#039;T&#039;: top &lt;/li&gt;<br />&lt;li&gt; &#039;R&#039;: right &lt;/li&gt;<br />&lt;li&gt; &#039;B&#039;: bottom &lt;/li&gt;&lt;/ul&gt;<br />Default value: 0. &lt;br/&gt; |
-| `align` | **string** | Allows to center or align the text. &lt;br/&gt;<br />Possible values are: &lt;ul&gt;<br />&lt;li&gt; &#039;L&#039; or empty string: left align (default value) &lt;/li&gt;<br />&lt;li&gt; &#039;C&#039;: center &lt;/li&gt;<br />&lt;li&gt; &#039;R&#039;: right align &lt;/li&gt;&lt;/ul&gt; |
-| `fill` | **bool** | Indicates if the cell background must be painted (true) or transparent (false). &lt;br/&gt;<br />If set to true, current FillColor is used for the background. &lt;br/&gt;<br />Default value: false. |
+| `border` | **int &#124; string** | Indicates if borders must be drawn around the cell. <br/> The value can be either a number: <ul> <li>0: no border </li> <li>1: frame </li></ul> or a string containing some or all of the following characters (in any order): <ul> <li> 'L': left </li> <li> 'T': top </li> <li> 'R': right </li> <li> 'B': bottom </li></ul> Default value: 0. <br/> |
+| `align` | **string** | Allows to center or align the text. <br/> Possible values are: <ul> <li> 'L' or empty string: left align (default value) </li> <li> 'C': center </li> <li> 'R': right align </li></ul> |
+| `fill` | **bool** | Indicates if the cell background must be painted (true) or transparent (false). <br/> If set to true, current FillColor is used for the background. <br/> Default value: false. |
 
 
 [[go to top]](#fpdf)
@@ -540,9 +547,9 @@ The method first calls Close() if necessary to terminate the document.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `dest` | **string** | Destination where to send the document. &lt;br/&gt;<br />It can be one of the following: &lt;ul&gt;<br />&lt;li&gt; &#039;I&#039;: send the file inline to the browser. The PDF viewer is used if available. &lt;/li&gt;<br />&lt;li&gt; &#039;D&#039;: send to the browser and force a file download with the name given by name. &lt;/li&gt;<br />&lt;li&gt; &#039;F&#039;: save to a local file with the name given by name (may include a path). &lt;/li&gt;<br />&lt;li&gt; &#039;S&#039;: return the document as a string. &lt;/li&gt;&lt;/ul&gt;<br />The default value is I. &lt;br/&gt; |
-| `name` | **string** | The name of the file. It is ignored in case of destination &#039;S&#039;. &lt;br/&gt;<br />The default value is doc.pdf. &lt;br/&gt; |
-| `isUTF8` | **bool** | Indicates if name is encoded in ISO-8859-1 (false) or UTF-8 (true). &lt;br/&gt;<br />Only used for destinations I and D. &lt;br/&gt;<br />The default value is false. &lt;br/&gt; |
+| `dest` | **string** | Destination where to send the document. <br/> It can be one of the following: <ul> <li> 'I': send the file inline to the browser. The PDF viewer is used if available. </li> <li> 'D': send to the browser and force a file download with the name given by name. </li> <li> 'F': save to a local file with the name given by name (may include a path). </li> <li> 'S': return the document as a string. </li></ul> The default value is I. <br/> |
+| `name` | **string** | The name of the file. It is ignored in case of destination 'S'. <br/> The default value is doc.pdf. <br/> |
+| `isUTF8` | **bool** | Indicates if name is encoded in ISO-8859-1 (false) or UTF-8 (true). <br/> Only used for destinations I and D. <br/> The default value is false. <br/> |
 
 **Return Type:** *string*
 
@@ -585,7 +592,7 @@ Set margins are NOT taken into account.
 | `y` | **float** | Y-position upper left corner |
 | `w` | **float** | Width |
 | `h` | **float** | Height |
-| `style` | **string** | Style of rendering. &lt;br/&gt;<br />Possible values are: &lt;ul&gt;<br />&lt;li&gt;   &#039;D&#039; or empty string: draw the shape. This is the default value. &lt;/li&gt;<br />&lt;li&gt;   &#039;F&#039;: fill. &lt;/li&gt;<br />&lt;li&gt;   &#039;DF&#039; or &#039;FD&#039;: draw the shape and fill. &lt;/li&gt;&lt;/ul&gt; |
+| `style` | **string** | Style of rendering. <br/> Possible values are: <ul> <li>   'D' or empty string: draw the shape. This is the default value. </li> <li>   'F': fill. </li> <li>   'DF' or 'FD': draw the shape and fill. </li></ul> |
 
 
 [[go to top]](#fpdf)
@@ -695,8 +702,8 @@ The page layout can be specified too: <ul>
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `zoom` | **string &#124; float** | The zoom to use. &lt;br/&gt;<br />It can be one of the following string values: &lt;ul&gt;<br />&lt;li&gt; &#039;fullpage&#039;: displays the entire page on screen &lt;/li&gt;<br />&lt;li&gt; &#039;fullwidth&#039;: uses maximum width of window &lt;/li&gt;<br />&lt;li&gt; &#039;real&#039;: uses real size (equivalent to 100% zoom) &lt;/li&gt;<br />&lt;li&gt; &#039;default&#039;: uses viewer default mode &lt;/li&gt;<br />&lt;li&gt; or a number indicating the zooming factor to use. &lt;/li&gt;&lt;/ul&gt; |
-| `layout` | **string** | The page layout. Possible values are: &lt;ul&gt;<br />&lt;li&gt; &#039;single&#039;: displays one page at once &lt;/li&gt;<br />&lt;li&gt; &#039;continuous&#039;: displays pages continuously &lt;/li&gt;<br />&lt;li&gt; &#039;two&#039;: displays two pages on two columns &lt;/li&gt;<br />&lt;li&gt; &#039;defaul&#039;t: uses viewer default mode &lt;/li&gt;&lt;/ul&gt;<br />Default value is default. |
+| `zoom` | **string &#124; float** | The zoom to use. <br/> It can be one of the following string values: <ul> <li> 'fullpage': displays the entire page on screen </li> <li> 'fullwidth': uses maximum width of window </li> <li> 'real': uses real size (equivalent to 100% zoom) </li> <li> 'default': uses viewer default mode </li> <li> or a number indicating the zooming factor to use. </li></ul> |
+| `layout` | **string** | The page layout. Possible values are: <ul> <li> 'single': displays one page at once </li> <li> 'continuous': displays pages continuously </li> <li> 'two': displays two pages on two columns </li> <li> 'defaul't: uses viewer default mode </li></ul> Default value is default. |
 
 
 [[go to top]](#fpdf)
@@ -768,9 +775,9 @@ They are searched successively in: <ul>
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `family` | **string** | Family font. &lt;br/&gt;<br />It can be either a name defined by AddFont() or one of the standard families (case insensitive): &lt;ul&gt;<br />&lt;li&gt; &#039;Courier&#039; (fixed-width) &lt;/li&gt;<br />&lt;li&gt; &#039;Helvetica&#039; or &#039;Arial&#039; (synonymous; sans serif) &lt;/li&gt;<br />&lt;li&gt; &#039;Times&#039; (serif) &lt;/li&gt;<br />&lt;li&gt; &#039;Symbol&#039; (symbolic) &lt;/li&gt;<br />&lt;li&gt; &#039;ZapfDingbats&#039; (symbolic)&lt;/li&gt;&lt;/ul&gt;<br />It is also possible to pass an empty string. In that case, the current family is kept.&lt;br/&gt; |
-| `style` | **string** | Font style. &lt;br&gt;<br />ossible values are (case insensitive): &lt;ul&gt;<br />&lt;li&gt; empty string: regular &lt;/li&gt;<br />&lt;li&gt; &#039;B&#039;: bold &lt;/li&gt;<br />&lt;li&gt; &#039;I&#039;: italic &lt;/li&gt;<br />&lt;li&gt; &#039;U&#039;: underline &lt;/li&gt;<br />&lt;li&gt; or any combination. &lt;/li&gt;&lt;/ul&gt;<br />The default value is regular. Bold and italic styles do not apply to Symbol and ZapfDingbats.&lt;br/&gt; |
-| `size` | **float** | Font size in points. &lt;br/&gt;<br />The default value is the current size. &lt;br/&gt;<br />If no size has been specified since the beginning of the document, the value taken is 12. |
+| `family` | **string** | Family font. <br/> It can be either a name defined by AddFont() or one of the standard families (case insensitive): <ul> <li> 'Courier' (fixed-width) </li> <li> 'Helvetica' or 'Arial' (synonymous; sans serif) </li> <li> 'Times' (serif) </li> <li> 'Symbol' (symbolic) </li> <li> 'ZapfDingbats' (symbolic)</li></ul> It is also possible to pass an empty string. In that case, the current family is kept.<br/> |
+| `style` | **string** | Font style. <br> ossible values are (case insensitive): <ul> <li> empty string: regular </li> <li> 'B': bold </li> <li> 'I': italic </li> <li> 'U': underline </li> <li> or any combination. </li></ul> The default value is regular. Bold and italic styles do not apply to Symbol and ZapfDingbats.<br/> |
+| `size` | **float** | Font size in points. <br/> The default value is the current size. <br/> If no size has been specified since the beginning of the document, the value taken is 12. |
 
 
 [[go to top]](#fpdf)
