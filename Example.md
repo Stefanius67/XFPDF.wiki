@@ -1,6 +1,4 @@
-# Step-by-step description to create a table
-
-based on the following data structure
+This is a step-by-step description to create a table based on the following data structure
 ```php	
     $row = array(
         'text' => <string>,
