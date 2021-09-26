@@ -1,7 +1,4 @@
-# Step-by-step description of the extpdf example
-In this tutorial, the sample code for the **extpdf** package is explained in detail.  
-The example generates the report  
-![sample](images/xpdf-sample.jpg)  
+# Step-by-step description to create a table
 
 based on the following data
 ```php	
