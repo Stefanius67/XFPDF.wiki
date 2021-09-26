@@ -1,5 +1,7 @@
 # Generate PDF documents with tables displaying data
 
+![XPDF sample](./images/xpdf-sample.jpg)
+
 ## Dependency
 this package contains a modified version of FPDF (based on Version 1.82 from 2019-12-07)
 with following changes:
