@@ -1,6 +1,6 @@
 # Step-by-step description to create a table
 
-based on the following data
+based on the following data structure
 ```php	
     $row = array(
         'text' => <string>,
@@ -29,26 +29,6 @@ to specify:
 - Grouping of lines
 
 The report is then created using this class by transferring the data to print.
-
-## Overview
-1. Implement the sample class to define the report
-	1. Fonts/colors, logo and footer
-		1. Fonts and colors
-		2. Logo
-		3. Footer
-	2. Column definition of the example table
-		1. Description
-		2. and here the code for it
-		3. the individual lines of code explained in more detail
-		4. Generating the cell contents that are not directly contained in the row data
-	3. Grouping of rows with group header and group total
-		1. Start grouping and output the subtotal
-		2. Output of the last subtotal at the end of the table
-	4. Subheadings, manipulation of line data before output
-2. Use of the example class
-	1. Start the table
-	2. Transfer of the data
-	3. Close the table
 
 ## Implement the sample class to define the report
 In the example the class `ExampleXPDF` is implemented in the file **XFPDFExample.class.php**. 
