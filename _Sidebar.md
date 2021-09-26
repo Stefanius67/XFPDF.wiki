@@ -6,3 +6,4 @@
    * \SKien\XFPDF
       * [XPDF](./class-XPDF)
       * [XPDFFont](./class-XPDFFont)
+ * [History](./History)
