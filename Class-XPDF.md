@@ -602,7 +602,8 @@ The $format parameter can either be one of the IntlDateFormatter int Constants
 | IntlDateFormatter::FULL    | EEEE, MMMM d, yyyy | EEEE dd. MMMM yyyy |
 
 or a string pattern following the definition of IntlDateFormatter (see link below)
-!! Can also be set in the JSON-Format file used in initGrid() !!
+
+> Note: This property can also be set in the JSON file used in initGrid() !!
 
 **Parameters:**
 
@@ -631,7 +632,7 @@ IntlDateFormatter int Constants (see setDateFormat, setTimeFormat)
 or set a string pattern following the definition of IntlDateFormatter as
 first parameter (see link below).
 
-!! Can also be set in the JSON-Format file used in initGrid() !!
+> Note: This property can also be set in the JSON file used in initGrid() !!
 
 **Parameters:**
 
@@ -1090,7 +1091,7 @@ The $format parameter can either be one of the IntlDateFormatter int Constants
 
 or a string pattern following the definition of IntlDateFormatter (see link below)
 
-!! Can also be set in the JSON-Format file used in initGrid() !!
+> Note: This property can also be set in the JSON file used in initGrid() !!
 
 **Parameters:**
 
