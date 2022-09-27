@@ -15,4 +15,5 @@
    * \SKien\XFPDF
       * [XPDF](./class-XPDF)
       * [XPDFFont](./class-XPDFFont)
+ * [Pattern to Format Date and Time](./pattern-to-format-date-and-time)
  * [History](./History)
