@@ -34,6 +34,8 @@ Supports: <ul>
 |<a name="flag_time">`FLAG_TIME`|format cell as date/time|
 |<a name="flag_date_time">`FLAG_DATE_TIME`|format cell as date/time|
 |<a name="flag_number">`FLAG_NUMBER`|format cell as number|
+|<a name="flag_iban">`FLAG_IBAN`|format cell IBAN|
+|<a name="flag_elipsis">`FLAG_ELIPSIS`|limit length to width with elipsis|
 |<a name="flag_image">`FLAG_IMAGE`|cell containes image|
 |<a name="flag_no_zero">`FLAG_NO_ZERO`|suppress zero values|
 |<a name="totals">`TOTALS`|crate totals row on the end of report|
@@ -56,16 +58,17 @@ Supports: <ul>
 | [bookmark](#bookmark) |Set bookmark at current position.|
 | [cell](#cell) |Prints a cell (rectangular area) with optional borders, background color and character string.|
 | [close](#close) |Terminates the PDF document.|
+| [convText](#convtext) ||
 | [createPDF](#createpdf) |Last step: create the document.|
 | [enableTotals](#enabletotals) |Enables automatic calclation of totals.|
 | [endGrid](#endgrid) |Mark the end of the grid.|
 | [endGroup](#endgroup) |End group and print subtotals row.|
 | [error](#error) |This method is automatically called in case of a fatal error.|
 | [footer](#footer) |Print pagefooter.|
+| [getPageBreakTrigger](#getpagebreaktrigger) |Get the trigger for autopagebreak|
 | [getPageHeight](#getpageheight) |Get current page height.|
 | [getPageWidth](#getpagewidth) |Get current page width.|
 | [getStringWidth](#getstringwidth) |Returns the length of a string in user unit for current Font.|
-| [getTextHeight](#gettextheight) |Get the height of the current font in user units.|
 | [getX](#getx) |Get current x position.|
 | [getY](#gety) |Get current Y position.|
 | [header](#header) |Print pageheader / logo / colheaders.|
@@ -87,7 +90,6 @@ Supports: <ul>
 | [selectTextColor](#selecttextcolor) |Set color for text.|
 | [setAuthor](#setauthor) |Defines the author of the document.|
 | [setAutoPageBreak](#setautopagebreak) |Enables or disables the automatic page breaking mode.|
-| [setCharset](#setcharset) |Set charset.|
 | [setColHeaderColors](#setcolheadercolors) |Set colors for text and drawing in the colheader.|
 | [setColHeaderFont](#setcolheaderfont) |Set font for col headers.|
 | [setColImageInfo](#setcolimageinfo) |Set infos for image col.|
@@ -167,7 +169,7 @@ Add Column to the Grid.
 
 
 ```php
-public XPDF::addCol(string $strColHeader, float $fltWidth, string $strAlign, string $strField, int $wFlags) : int
+public XPDF::addCol(string $strColHeader, float $fltWidth, string $strAlign, string|int $strField, int $wFlags) : int
 
 ```
 String is directly mapped to field in datarow, number is requested through Col() method
@@ -179,12 +181,35 @@ String is directly mapped to field in datarow, number is requested through Col()
 | `strColHeader` | **string**  | title text in the header, if equal -1, colspan of previous col ist increased |
 | `fltWidth` | **float**  | width in mm (if -1, col is enhanced so table uses on full page width) |
 | `strAlign` | **string**  | alignment of datacol 'L', 'C' or 'R' - headerer cells allways centered |
-| `strField` | **string**  | data-field or Column ID. |
+| `strField` | **string &#124; int**  | data-field or Column ID. |
 | `wFlags` | **int**  | Flags to define behaviour for column |
 
 **Return Type:** *int*
 
 Index of the inserted col
+
+[[go to top]](#xpdf)
+
+---
+### convText
+
+
+
+```php
+public XPDF::convText(string $strText) : string
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strText` | **string**  |  |
+
+**Return Type:** *string*
+
+
 
 [[go to top]](#xpdf)
 
@@ -282,24 +307,6 @@ public XPDF::footer() : void
 
 **See Also:**
 - [\OPlathey\FPDF\FPDF::footer()](Class-FPDF#footer)
-
-[[go to top]](#xpdf)
-
----
-### getTextHeight
-Get the height of the current font in user units.
-
-
-```php
-public XPDF::getTextHeight() : float
-
-```
-
-
-
-**Return Type:** *float*
-
-
 
 [[go to top]](#xpdf)
 
@@ -480,33 +487,6 @@ public XPDF::selectTextColor(string $strColor) : void
 [[go to top]](#xpdf)
 
 ---
-### setCharset
-Set charset.
-
-
-```php
-public XPDF::setCharset(string $strCharset) : void
-
-```
-for europe/germany should be set to 'windows-1252//TRANSLIT' to support
-proper Euro-sign and umlauts. <br/>
-<br/>
-Can be controled through JSON-Format in InitGrid()
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `strCharset` | **string**  |  |
-
-
-**See Also:**
-- [\SKien\XFPDF\XPDF::initGrid()](Class-XPDF#initgrid)
-- <a target="_blank" href="http://www.php.net/manual/en/function.iconv.php">http://www.php.net/manual/en/function.iconv.php</a> 
-
-[[go to top]](#xpdf)
-
----
 ### setColHeaderColors
 Set colors for text and drawing in the colheader.
 
@@ -602,6 +582,8 @@ The $format parameter can either be one of the IntlDateFormatter int Constants
 | IntlDateFormatter::FULL    | EEEE, MMMM d, yyyy | EEEE dd. MMMM yyyy |
 
 or a string pattern following the definition of IntlDateFormatter (see link below)
+
+[Pattern to Format Date and Time](./pattern-to-format-date-and-time)
 
 > Note: This property can also be set in the JSON file used in initGrid() !!
 
@@ -754,7 +736,7 @@ Set information for document to create.
 
 
 ```php
-public XPDF::setInfo(string $strTitle, string $strSubject, string $strAuthor, string $strKeywords = '', bool $isUTF8 = false) : void
+public XPDF::setInfo(string $strTitle, string $strSubject = '', string $strAuthor = '', string $strKeywords = '', bool $isUTF8 = true) : void
 
 ```
 
@@ -767,7 +749,7 @@ public XPDF::setInfo(string $strTitle, string $strSubject, string $strAuthor, st
 | `strSubject` | **string**  |  |
 | `strAuthor` | **string**  |  |
 | `strKeywords` | **string**  |  |
-| `isUTF8` | **bool**  | Indicates if the strings encoded in ISO-8859-1 (false) or UTF-8 (true). (Default: false) |
+| `isUTF8` | **bool**  | Indicates if the strings encoded in ISO-8859-1 (false) or UTF-8 (true). (Default: true) |
 
 
 [[go to top]](#xpdf)
@@ -1285,7 +1267,7 @@ Set bookmark at current position.
 
 
 ```php
-public FPDF::bookmark(string $txt, bool $isUTF8 = false, int $level, int $y) : void
+public FPDF::bookmark(string $txt, bool $isUTF8 = true, int $level, int $y) : void
 
 ```
 <b>from FPDF.org extension to create Bookmarks</b>
@@ -1384,6 +1366,24 @@ public FPDF::footer() : void
 It is automatically called by AddPage() and Close() and should not be called
 directly by the application. The implementation in FPDF is empty, so you have to
 subclass it and override the method if you want a specific processing.
+
+
+
+[[go to top]](#xpdf)
+
+---
+### getPageBreakTrigger
+Get the trigger for autopagebreak
+
+
+```php
+public FPDF::getPageBreakTrigger() : float
+
+```
+
+
+
+**Return Type:** *float*
 
 
 
@@ -1649,7 +1649,7 @@ Send the document to a given destination: browser, file or string.
 
 
 ```php
-public FPDF::output(string $dest = '', string $name = '', bool $isUTF8 = false) : string
+public FPDF::output(string $dest = '', string $name = '', bool $isUTF8 = true) : string
 
 ```
 In the case of a browser, the PDF viewer may be used or a download may be forced.
@@ -1661,7 +1661,7 @@ The method first calls Close() if necessary to terminate the document.
 |-----------|------|-------------|
 | `dest` | **string**  | Destination where to send the document. <br/> It can be one of the following: <ul> <li> 'I': send the file inline to the browser. The PDF viewer is used if available. </li> <li> 'D': send to the browser and force a file download with the name given by name. </li> <li> 'F': save to a local file with the name given by name (may include a path). </li> <li> 'S': return the document as a string. </li></ul> The default value is I. <br/> |
 | `name` | **string**  | The name of the file. It is ignored in case of destination 'S'. <br/> The default value is doc.pdf. <br/> |
-| `isUTF8` | **bool**  | Indicates if name is encoded in ISO-8859-1 (false) or UTF-8 (true). <br/> Only used for destinations I and D. <br/> The default value is false. <br/> |
+| `isUTF8` | **bool**  | Indicates if name is encoded in ISO-8859-1 (false) or UTF-8 (true). <br/> Only used for destinations I and D. <br/> The default value is true. <br/> |
 
 **Return Type:** *string*
 
@@ -1719,7 +1719,7 @@ Defines the author of the document.
 
 
 ```php
-public FPDF::setAuthor(string $author, bool $isUTF8 = false) : void
+public FPDF::setAuthor(string $author, bool $isUTF8 = true) : void
 
 ```
 
@@ -1729,7 +1729,7 @@ public FPDF::setAuthor(string $author, bool $isUTF8 = false) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `author` | **string**  |  |
-| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: false. |
+| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: true. |
 
 
 [[go to top]](#xpdf)
@@ -1787,7 +1787,7 @@ Defines the creator of the document. This is typically the name of the applicati
 
 
 ```php
-public FPDF::setCreator(string $creator, bool $isUTF8 = false) : void
+public FPDF::setCreator(string $creator, bool $isUTF8 = true) : void
 
 ```
 
@@ -1797,7 +1797,7 @@ public FPDF::setCreator(string $creator, bool $isUTF8 = false) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `creator` | **string**  |  |
-| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: false. |
+| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: true. |
 
 
 [[go to top]](#xpdf)
@@ -1823,6 +1823,7 @@ The page layout can be specified too: <ul>
 <li> continuous display </li>
 <li> two columns </li>
 <li> or viewer default. </li></ul>
+<b>Note: this settings are ignored when displaying the PDF inside of a browser!</b>
 
 **Parameters:**
 
@@ -1940,7 +1941,7 @@ Associates keywords with the document, generally in the form 'keyword1 keyword2 
 
 
 ```php
-public FPDF::setKeywords(string $keywords, bool $isUTF8 = false) : void
+public FPDF::setKeywords(string $keywords, bool $isUTF8 = true) : void
 
 ```
 
@@ -1950,7 +1951,7 @@ public FPDF::setKeywords(string $keywords, bool $isUTF8 = false) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `keywords` | **string**  |  |
-| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: false. |
+| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: true. |
 
 
 [[go to top]](#xpdf)
@@ -2067,7 +2068,7 @@ Defines the subject of the document.
 
 
 ```php
-public FPDF::setSubject(string $subject, bool $isUTF8 = false) : void
+public FPDF::setSubject(string $subject, bool $isUTF8 = true) : void
 
 ```
 
@@ -2077,7 +2078,7 @@ public FPDF::setSubject(string $subject, bool $isUTF8 = false) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `subject` | **string**  |  |
-| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: false. |
+| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: true. |
 
 
 [[go to top]](#xpdf)
@@ -2111,7 +2112,7 @@ Defines the title of the document.
 
 
 ```php
-public FPDF::setTitle(string $title, bool $isUTF8 = false) : void
+public FPDF::setTitle(string $title, bool $isUTF8 = true) : void
 
 ```
 
@@ -2121,7 +2122,7 @@ public FPDF::setTitle(string $title, bool $isUTF8 = false) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `title` | **string**  | The title. |
-| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: false. |
+| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: true. |
 
 
 [[go to top]](#xpdf)

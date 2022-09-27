@@ -32,6 +32,7 @@ Based on version 1.82 of FPDF.php, extended by
 | [close](#close) |Terminates the PDF document.|
 | [error](#error) |This method is automatically called in case of a fatal error.|
 | [footer](#footer) |This method is used to render the page footer.|
+| [getPageBreakTrigger](#getpagebreaktrigger) |Get the trigger for autopagebreak|
 | [getPageHeight](#getpageheight) |Get current page height.|
 | [getPageWidth](#getpagewidth) |Get current page width.|
 | [getStringWidth](#getstringwidth) |Returns the length of a string in user unit for current Font.|
@@ -220,7 +221,7 @@ Set bookmark at current position.
 
 
 ```php
-public FPDF::bookmark(string $txt, bool $isUTF8 = false, int $level, int $y) : void
+public FPDF::bookmark(string $txt, bool $isUTF8 = true, int $level, int $y) : void
 
 ```
 <b>from FPDF.org extension to create Bookmarks</b>
@@ -319,6 +320,24 @@ public FPDF::footer() : void
 It is automatically called by AddPage() and Close() and should not be called
 directly by the application. The implementation in FPDF is empty, so you have to
 subclass it and override the method if you want a specific processing.
+
+
+
+[[go to top]](#fpdf)
+
+---
+### getPageBreakTrigger
+Get the trigger for autopagebreak
+
+
+```php
+public FPDF::getPageBreakTrigger() : float
+
+```
+
+
+
+**Return Type:** *float*
 
 
 
@@ -584,7 +603,7 @@ Send the document to a given destination: browser, file or string.
 
 
 ```php
-public FPDF::output(string $dest = '', string $name = '', bool $isUTF8 = false) : string
+public FPDF::output(string $dest = '', string $name = '', bool $isUTF8 = true) : string
 
 ```
 In the case of a browser, the PDF viewer may be used or a download may be forced.
@@ -596,7 +615,7 @@ The method first calls Close() if necessary to terminate the document.
 |-----------|------|-------------|
 | `dest` | **string**  | Destination where to send the document. <br/> It can be one of the following: <ul> <li> 'I': send the file inline to the browser. The PDF viewer is used if available. </li> <li> 'D': send to the browser and force a file download with the name given by name. </li> <li> 'F': save to a local file with the name given by name (may include a path). </li> <li> 'S': return the document as a string. </li></ul> The default value is I. <br/> |
 | `name` | **string**  | The name of the file. It is ignored in case of destination 'S'. <br/> The default value is doc.pdf. <br/> |
-| `isUTF8` | **bool**  | Indicates if name is encoded in ISO-8859-1 (false) or UTF-8 (true). <br/> Only used for destinations I and D. <br/> The default value is false. <br/> |
+| `isUTF8` | **bool**  | Indicates if name is encoded in ISO-8859-1 (false) or UTF-8 (true). <br/> Only used for destinations I and D. <br/> The default value is true. <br/> |
 
 **Return Type:** *string*
 
@@ -654,7 +673,7 @@ Defines the author of the document.
 
 
 ```php
-public FPDF::setAuthor(string $author, bool $isUTF8 = false) : void
+public FPDF::setAuthor(string $author, bool $isUTF8 = true) : void
 
 ```
 
@@ -664,7 +683,7 @@ public FPDF::setAuthor(string $author, bool $isUTF8 = false) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `author` | **string**  |  |
-| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: false. |
+| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: true. |
 
 
 [[go to top]](#fpdf)
@@ -722,7 +741,7 @@ Defines the creator of the document. This is typically the name of the applicati
 
 
 ```php
-public FPDF::setCreator(string $creator, bool $isUTF8 = false) : void
+public FPDF::setCreator(string $creator, bool $isUTF8 = true) : void
 
 ```
 
@@ -732,7 +751,7 @@ public FPDF::setCreator(string $creator, bool $isUTF8 = false) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `creator` | **string**  |  |
-| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: false. |
+| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: true. |
 
 
 [[go to top]](#fpdf)
@@ -758,6 +777,7 @@ The page layout can be specified too: <ul>
 <li> continuous display </li>
 <li> two columns </li>
 <li> or viewer default. </li></ul>
+<b>Note: this settings are ignored when displaying the PDF inside of a browser!</b>
 
 **Parameters:**
 
@@ -875,7 +895,7 @@ Associates keywords with the document, generally in the form 'keyword1 keyword2 
 
 
 ```php
-public FPDF::setKeywords(string $keywords, bool $isUTF8 = false) : void
+public FPDF::setKeywords(string $keywords, bool $isUTF8 = true) : void
 
 ```
 
@@ -885,7 +905,7 @@ public FPDF::setKeywords(string $keywords, bool $isUTF8 = false) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `keywords` | **string**  |  |
-| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: false. |
+| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: true. |
 
 
 [[go to top]](#fpdf)
@@ -1002,7 +1022,7 @@ Defines the subject of the document.
 
 
 ```php
-public FPDF::setSubject(string $subject, bool $isUTF8 = false) : void
+public FPDF::setSubject(string $subject, bool $isUTF8 = true) : void
 
 ```
 
@@ -1012,7 +1032,7 @@ public FPDF::setSubject(string $subject, bool $isUTF8 = false) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `subject` | **string**  |  |
-| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: false. |
+| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: true. |
 
 
 [[go to top]](#fpdf)
@@ -1046,7 +1066,7 @@ Defines the title of the document.
 
 
 ```php
-public FPDF::setTitle(string $title, bool $isUTF8 = false) : void
+public FPDF::setTitle(string $title, bool $isUTF8 = true) : void
 
 ```
 
@@ -1056,7 +1076,7 @@ public FPDF::setTitle(string $title, bool $isUTF8 = false) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `title` | **string**  | The title. |
-| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: false. |
+| `isUTF8` | **bool**  | Indicates if the string is encoded in ISO-8859-1 (false) or UTF-8 (true). Default value: true. |
 
 
 [[go to top]](#fpdf)
