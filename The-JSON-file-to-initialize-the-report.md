@@ -13,7 +13,8 @@ It is recommendet to call the initGrid() method immediatly after creating a XPDF
     //-----------------------------------------------------------------------
     // all font definitions MUST contain 
     // - font: "Times", "Arial", "Courier", "Symbol" or any userdefined font
-    // - style: "" -> regular, "B" -> bold, "I" -> italic, "U" -> underline ... or any combination
+    // - style: "" -> regular, "B" -> bold, "I" -> italic, "U" -> underline 
+    //          ... or any combination of
     // - size: fontsize in PT
     //-----------------------------------------------------------------------
 
@@ -62,15 +63,19 @@ It is recommendet to call the initGrid() method immediatly after creating a XPDF
     "strRowTextColor" : "#000000",
     // the drawcolor for all table borders
     "strRowDrawColor" : "#404040",
-    // the fillcolor used for the data cells background of each 2'nd row, if stripped is activated
+    // the fillcolor used for the data cells background of each 2'nd row, 
+    // if "bStripped" is activated
     "strRowFillColor" : "#CCF",
 
-    // if set to true, each second row is filled wit the backgroundcolor specified in "strRowFillColor"
+    // if set to true, each second row is filled wit the backgroundcolor 
+    // specified in "strRowFillColor"
     "bStripped" : true,
-    // border of the cells, can be "T", "R", "B", "L" (top, left, bottom, right), any combination or numeric value 1 for all
+    // border of the cells, can be "T", "R", "B", "L" (top, left, bottom, right), 
+    // any combination or numeric value 1 for all
     "border" : 1,
 
-    // if set to true, totals and subtotals are calculated for all cols marked with FLAG_TOTALS_CALC 
+    // if set to true, totals and subtotals are calculated for all cols marked 
+    // with FLAG_TOTALS_CALC 
     "bCalcTotals" : false,
     // if set to true, a totals row at the end of each page is generated
     "bPageTotals" : false,
