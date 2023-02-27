@@ -15,5 +15,6 @@
    * \SKien\XFPDF
       * [XPDF](./class-XPDF)
       * [XPDFFont](./class-XPDFFont)
+ * [The JSON file to initialize the report](./the-json-file-to-initialize-the-report)
  * [Pattern to Format Date and Time](./pattern-to-format-date-and-time)
  * [History](./History)
